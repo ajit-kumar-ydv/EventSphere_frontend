@@ -112,11 +112,67 @@ const Navbar = () => {
             className="p-2 rounded-xl text-stone-700 hover:bg-black/5">
             {isMobileMenuOpen ? <X/> : <Menu className="w-6 h-6"/>}
           </button>
+        </div>
+      </div>
+
+      {isMobileMenuOpen && (
+        <div className="md:hidden border-t border-[#EBE8DF] bg-[#FAF9F5] px-4 pt-3 pb-6 space-y-4"> 
+          <form className="relative">
+            <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Search events, cities..."
+              className="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-white border border-[#DDD9CE] outline-none"
+            />
+          </form>
+
+          <div>
+
+            <Link to="/explore"
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-stone-800 hover:bg-black/5">
+              <div className="flex items-center gap-3">
+                <Compass className="w-4 h-4 text-stone-500"/>Explore Events
+              </div>
+            </Link>
+
+            <Link to="/schedules"
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-stone-800 hover:bg-black/5">
+              <div className="flex items-center gap-3">
+                <Calendar className="w-4 h-4 text-stone-500"/> My Schedule
+              </div>
+            </Link>
+
+            <Link to="/favorites"
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-stone-800 hover:bg-black/5">
+              <div className="flex items-center gap-3">
+                <Bookmark className="w-4 h-4 text-stone-500"/>Saved Events
+              </div>
+            </Link>
+
+            <Link to="/profile"
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-stone-800 hover:bg-black/5">
+              <div className="flex items-center gap-3">
+                <User className="w-4 h-4 text-stone-500"/>Member Profile
+              </div>
+            </Link>
+
+            <Link to="/create-event"
+              className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium  border-dashed  hover:border-[#E65100] text-[#E65100]">
+              <div className="flex items-center gap-3">
+                <PlusCircle className="w-4 h-4"/>Host an Event
+              </div>
+            </Link>
+          </div>
+
+          <div className="pt-2 flex flex-col gap-2">
+            <div className="w-full py-2.5 px-4 text-xs font-semibold rounded-xl bg-stone-100 text-stone-600 text-center select-none shadow-xs border border-[#DDD9CE">
+              Sign In & Sign Up - Coming Soon
+            </div>
+          </div>
 
         </div>
 
-
-      </div>
+      )}
     </div>
   );
 };
