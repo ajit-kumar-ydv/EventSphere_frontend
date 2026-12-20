@@ -4,6 +4,7 @@ import Footer from "./components/Footer";
 import { Routes, Route } from "react-router";
 //import {House} from 'lucide-react'
 import NotFound from "./pages/NotFound";
+import HomePage from "./pages/HomePage";
 
 const App = () => {
   return (
@@ -12,7 +13,7 @@ const App = () => {
 
       <div className="flex-1">
         <Routes>
-          <Route path="/" element={<h1>HOME</h1>} />
+          <Route path="/" element={<HomePage/>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
