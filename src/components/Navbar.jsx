@@ -1,17 +1,21 @@
-import React from "react";
+import React,{useState} from "react";
 import { Button } from "./ui/button";
 import { Link } from "react-router";
 import {
   Bookmark,
   Calendar,
   Compass,
+  Menu,
   PlusCircle,
   Search,
   Sparkles,
   User,
+  X,
 } from "lucide-react";
 
 const Navbar = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
     <div className="sticky top-0 z-40 w-full bg-[#FAF9F5]/90 backdrop-blur-md border-b border-[#E8E8DF">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-18">
@@ -94,8 +98,24 @@ const Navbar = () => {
               Coming Soon
             </span>
           </div>
-          
+
         </div>
+
+        <div className="flex items-center md:hidden gap-2">
+          <Link to="/explore">
+            <button className="p-2 rounded-xl text-stone-700 hover:bg-black/5">
+              <Search className="w-5 h-5" />
+            </button>
+          </Link>
+          <button
+            onClick={()=>setIsMobileMenuOpen((prev)=> !prev)}
+            className="p-2 rounded-xl text-stone-700 hover:bg-black/5">
+            {isMobileMenuOpen ? <X/> : <Menu className="w-6 h-6"/>}
+          </button>
+
+        </div>
+
+
       </div>
     </div>
   );
