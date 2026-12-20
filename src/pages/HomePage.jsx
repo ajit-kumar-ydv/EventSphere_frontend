@@ -1,10 +1,27 @@
 import { ChevronRight, Compass, Flame, Sparkle } from "lucide-react";
-import React,{useState} from "react";
+import React,{useState,useEffect} from "react";
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import FeaturedCarousel from "@/components/FeaturedCarousel";
+import axios from "axios";
 const HomePage = () => {
-  const [isLoading,setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+  
+  const [featuredEvents, setFeaturedEvents] = useState([])
+
+  useEffect(() => {
+    async function getFeaturedEvents(params) {
+      try {
+        let {data :{data}} = await axios.get("https://eventsphere-server-mfdb.onrender.com/api/events/featured")
+        setFeaturedEvents(data)
+        console.log(data)
+         
+      } catch (error) {
+        
+      }
+    }
+    getFeaturedEvents()
+  },[])
   return (
     <div className="space-y-16 pb-20">
       <section className="relative pt-12 pb-6 sm:pt-16 sm:pb-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -67,7 +84,7 @@ const HomePage = () => {
         {isLoading ? (
           <div className="aspect-21/9 rounded-3xl bg-[#E8E8DF] animate-pulse"/>
         ) : (
-            <FeaturedCarousel/>
+            <FeaturedCarousel events={featuredEvents} />
         )}
 
       </section>
