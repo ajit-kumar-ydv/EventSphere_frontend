@@ -17,7 +17,7 @@ import {
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
-import FeaturedCarousel from "@/components/FeaturedCarousel";
+import FeaturedCarousel from "@/components/events/FeaturedCarousel";
 import axios from "axios";
 
 function getCategoryIconComponent(category) {

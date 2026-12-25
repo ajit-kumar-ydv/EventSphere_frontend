@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
+import Navbar from "./components/common/Navbar"
+import Footer from "./components/common/Footer";
 import { Routes, Route,useLocation } from "react-router";
 //import {House} from 'lucide-react'
 import NotFound from "./pages/NotFound";
